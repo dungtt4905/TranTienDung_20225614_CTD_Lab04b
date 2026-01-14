@@ -1,0 +1,14 @@
+tmp=$(mktemp)
+
+./kplc tests/example1.kpl "$tmp" -dump && cmp -s tests/example1 "$tmp"
+
+res=$?
+
+rm -f "$tmp"
+
+if [ $res -eq 0 ]; then
+  echo "example1: pass"
+else
+  echo "example1: fail"
+fi
+
